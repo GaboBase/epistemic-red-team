@@ -8,7 +8,8 @@ const {
   detectSpecDrift,
   runPremortem,
   getTrustScore,
-  recordTrustEvent
+  recordTrustEvent,
+  toFocusTraceAuditEvent
 } = require('../lib/red-team-core.cjs');
 
 const PLUGIN_ROOT = path.resolve(__dirname, '..');
@@ -26,7 +27,12 @@ const TOOLS = [
     inputSchema: {
       type: 'object',
       required: ['content'],
-      properties: { content: { type: 'string' }, artifact_type: { type: 'string' } },
+      properties: {
+        content: { type: 'string' },
+        artifact_type: { type: 'string' },
+        emit_focustrace: { type: 'boolean' },
+        project_id: { type: 'string' }
+      },
       additionalProperties: false
     }
   },
@@ -125,6 +131,9 @@ function handleRequest(msg) {
       let data;
       if (name === 'ert_audit_artifact') {
         data = auditArtifact(args.content, { artifactType: args.artifact_type });
+        if (args.emit_focustrace === true) {
+          data.focustrace_event = toFocusTraceAuditEvent(data, { projectId: args.project_id || 'unknown-project' });
+        }
       } else if (name === 'ert_detect_spec_drift') {
         data = detectSpecDrift(args.spec, args.target_dir, { workspaceDir: args.workspace_dir });
       } else if (name === 'ert_run_premortem') {
