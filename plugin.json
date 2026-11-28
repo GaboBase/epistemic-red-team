@@ -1,0 +1,9 @@
+{
+  "name": "epistemic-red-team",
+  "version": "1.0.0",
+  "description": "Adversarial red-team audit, spec-drift detection, pre-mortem simulation, and SHA-256 trust ledger.",
+  "skills": "./skills/",
+  "rules": "./rules/",
+  "mcpServers": "./mcp_config.json",
+  "logo": "./assets/logo.svg"
+}

@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "ert": {
+      "command": "node",
+      "args": ["${PLUGIN_ROOT}/mcp/server.cjs"]
+    }
+  }
+}
