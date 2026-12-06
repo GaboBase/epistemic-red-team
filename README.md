@@ -38,3 +38,8 @@ The first four tools are read-only. `ert_record_trust_event` is the sole mutativ
 - `plugin.json`, `.codex-plugin/`, `agents/`, `skills/`, and `schemas/` — host metadata and declarative contracts.
 
 The auditor does not execute target code or establish that a requirement is satisfied. Review findings against source evidence; preserve the distinction between observed facts, inference, and hypothetical risk.
+
+## Ecosystem audit reference
+
+- [Repository reference and M2M executor guide](docs/REPOSITORY-REFERENCE.md) — static, partial review; trust events were not written.
+
